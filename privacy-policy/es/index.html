@@ -17,7 +17,7 @@
     <h1>Política de Privacidad de Aloha</h1>
   </div>
 
-  <p class="updated">Última actualización: 22 de octubre de 2026</p>
+  <p class="updated">Última actualización: 30 de noviembre de 2026</p>
   <nav class="language-links" aria-label="Idiomas">
     <a href="../../privacy-policy/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../privacy-policy/en/" hreflang="en" lang="en">English</a> · <a href="../../privacy-policy/es/" hreflang="es" lang="es" aria-current="page">Español</a>
   </nav>
@@ -61,6 +61,10 @@
       <tr>
       <td>Ajustes (sonido, música, vibración, idioma, guías ya vistas)</td>
       <td>Recordar tus preferencias</td>
+      </tr>
+      <tr>
+      <td>Recordatorios programados (el desafío diario y la invitación de fin de semana, solo si los activas en Ajustes y permites las notificaciones) y el último día en que se abrió la app</td>
+      <td>Avisarte a la hora indicada, en el propio dispositivo; nada va al servidor</td>
       </tr>
       <tr>
       <td>Nombres de los lugares en el modo “un solo celular” (opcionales)</td>
@@ -114,10 +118,14 @@
       <li>inicio y fin de partida y creación de Party: modo, juego, número de jugadores y duración;</li>
       <li>apertura de la pantalla de compra y desde dónde, compras (qué plan), restauraciones;</li>
       <li>solicitud de valoración en la tienda y número de partidas completadas hasta ese momento;</li>
-      <li>recompensas recibidas (qué función).</li>
+      <li>recompensas recibidas (qué función);</li>
+      <li>recordatorios del desafío diario: si la invitación apareció y de dónde vino (desafío completado o final de una Party, primera vez o repetición), si lo activaste, lo cerraste o el sistema negó el permiso, si encendiste o apagaste el interruptor de Ajustes y el tipo de notificación tocada (diaria o de fin de semana);</li>
+      <li>salida de una Party: si llegó al final, si el anfitrión la terminó o si saliste a la mitad, en qué tipo de minijuego y en qué posición de la secuencia (por ejemplo, 3 de 8);</li>
+      <li>cambio de par en Na Mesma Onda en un solo celular: qué par del catálogo se cambió, por su código (por ejemplo, pt-0012), nunca un par escrito por la mesa.</li>
       </ul>
       <p>El servidor acepta solo tipos de eventos y parámetros permitidos. El conjunto de métricas de uso de Cloudflare guarda nombres de eventos, categorías y recuentos; <strong>no guarda identificador de instalación, dirección IP, apodos, nombres, códigos de sala ni textos escritos</strong>. La IP se usa temporalmente para limitar abusos en la entrada del servidor y puede aparecer en registros técnicos de borde de Cloudflare (sección 3.4).</p>
       <p>Sin una elección afirmativa <strong>en la apertura actual de la app</strong>, no se envía ninguna métrica de uso, en ninguna región. El ajuste comienza desactivado cada vez que abres la app y debes activarlo de nuevo si quieres compartir datos de uso. No guardamos una autorización positiva para restaurarla automáticamente; esto evita que un estado antiguo vuelva a activar la recogida tras un fallo al guardar la revocación. Tampoco se conserva la elección de una versión anterior que usaba Firebase Analytics. No guardamos eventos anteriores para enviarlos después. Puedes revocar tu elección en <strong>Ajustes → Compartir datos de uso</strong>; los nuevos envíos se detienen inmediatamente. Las opciones de anuncios de Google son independientes y no activan las métricas de uso.</p>
+      <p><strong>Recuento anónimo de los minijuegos de Aloha Party.</strong> Aparte del ajuste anterior, el propio servidor, que ya dirige la Party, cuenta cada minijuego jugado hasta el final: qué minijuego, si la Party era la de demostración y cuántas personas jugaron (sin contar bots). Este recuento no sale de tu teléfono, no depende del ajuste y <strong>no guarda identificador de la instalación, IP, apodos, nombres ni código de sala</strong>; no hay forma de vincularlo contigo. Sirve para saber qué minijuegos juegan más las mesas.</p>
       <h3>3.6 Fallos (Firebase Crashlytics)</h3>
       <p>Cuando la app falla, Crashlytics recibe un informe técnico: el error, el punto del código donde ocurrió, versión de la app, modelo y sistema del aparato, y un identificador de la instalación. Lo usamos solo para corregir errores.</p>
       <h3>3.7 Anuncios (Google AdMob)</h3>
@@ -129,6 +137,7 @@
       </ul>
       <p>Cómo lo controlas:</p>
       <ul>
+      <li><strong>Edad:</strong> en la primera apertura, Aloha pregunta si tienes menos de 18 años o 18 o más. Con menos de 18 (o sin respuesta), los anuncios son <strong>siempre no personalizados</strong>, con el tratamiento para adolescentes de Google, y la app no muestra la solicitud de rastreo. La respuesta queda solo en el aparato.</li>
       <li><strong>iOS:</strong> antes de la solicitud del sistema, Aloha explica para qué sirve; puedes rechazar sin perder nada en el juego. Sin permiso, los anuncios no usan el IDFA.</li>
       <li><strong>Android:</strong> puedes borrar o restablecer el ID de publicidad y desactivar la personalización en los ajustes de Google del aparato.</li>
       <li><strong>Europa, Reino Unido y Suiza:</strong> un formulario de consentimiento de Google aparece antes de cualquier anuncio. Puedes cambiar tu elección después en <strong>Ajustes → Opciones de anuncios</strong>.</li>
@@ -163,6 +172,10 @@
       <tr>
       <td>Métricas de uso</td>
       <td>Consentimiento, al activar el ajuste</td>
+      </tr>
+      <tr>
+      <td>Recuento anónimo de minijuegos</td>
+      <td>Estadística sin datos personales; interés legítimo en mejorar la Party</td>
       </tr>
       <tr>
       <td>Informes de fallos</td>
@@ -275,6 +288,10 @@
       <tr>
       <td>Métricas de uso consentidas</td>
       <td>Hasta 3 meses en Cloudflare Analytics Engine, sin identificador de persona o instalación en el conjunto de métricas</td>
+      </tr>
+      <tr>
+      <td>Recuento anónimo de minijuegos</td>
+      <td>Hasta 3 meses en Cloudflare Analytics Engine, sin identificador de persona, instalación o sala</td>
       </tr>
       <tr>
       <td>Informes de fallos</td>

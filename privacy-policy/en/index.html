@@ -17,7 +17,7 @@
     <h1>Aloha Privacy Policy</h1>
   </div>
 
-  <p class="updated">Last updated: October 22, 2026</p>
+  <p class="updated">Last updated: November 30, 2026</p>
   <nav class="language-links" aria-label="Languages">
     <a href="../../privacy-policy/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../privacy-policy/en/" hreflang="en" lang="en" aria-current="page">English</a> · <a href="../../privacy-policy/es/" hreflang="es" lang="es">Español</a>
   </nav>
@@ -61,6 +61,10 @@
       <tr>
       <td>Settings (sound, music, vibration, language, guides already seen)</td>
       <td>Remember your preferences</td>
+      </tr>
+      <tr>
+      <td>Scheduled reminders (the daily challenge and the weekend invite, only if you turn them on in Settings and allow notifications) and the last day the app was opened</td>
+      <td>Notify you at the right time, on the device itself; nothing goes to the server</td>
       </tr>
       <tr>
       <td>Seat names in “one phone” mode (optional)</td>
@@ -114,10 +118,14 @@
       <li>match start and end and Party creation: mode, game, number of players and duration;</li>
       <li>purchase screen opened and where from, purchases (which plan), restores;</li>
       <li>a store review request and the number of completed matches before that request;</li>
-      <li>rewards received (which feature).</li>
+      <li>rewards received (which feature);</li>
+      <li>daily challenge reminders: whether the invitation appeared and where it came from (challenge completed or end of a Party, first time or repeat), whether you turned them on, closed it, or the system denied permission, whether you switched the Settings toggle on or off, and the type of notification tapped (daily or weekend);</li>
+      <li>leaving a Party: whether it reached the end, the host ended it or you left midway, in which type of minigame and at which position in the sequence (for example, 3 of 8);</li>
+      <li>swapping the pair in Na Mesma Onda on a single phone: which catalog pair was swapped, by its code (for example, pt-0012), never a pair typed by the group.</li>
       </ul>
       <p>The server accepts only permitted event types and parameters. The Cloudflare usage metrics dataset stores event names, categories and counts; it <strong>does not store an installation identifier, IP address, nicknames, names, room codes or typed text</strong>. The IP is used temporarily to limit abuse at the server entrance and may appear in Cloudflare's technical edge logs (section 3.4).</p>
       <p>Without an affirmative choice <strong>during the current app launch</strong>, no usage metric is sent, in any region. The setting starts off each time you open the app, and you need to enable it again if you want to share usage data. We do not save a positive authorization to restore it automatically; this prevents an old state from re-enabling collection after a failure to save a withdrawal. A choice made in an earlier version that used Firebase Analytics is not carried over either. We do not hold earlier events to send later. You can withdraw your choice in <strong>Settings → Share usage data</strong>; new sends stop immediately. Google's ad choices are separate and do not enable usage metrics.</p>
+      <p><strong>Anonymous count of Aloha Party minigames.</strong> Separately from the setting above, the server itself, which already runs the Party, counts each minigame played to the end: which minigame, whether the Party was the demo, and how many people played (bots not counted). This count does not come from your phone, does not depend on the setting and <strong>stores no installation identifier, IP address, nicknames, names or room code</strong>; it cannot be linked to you. It tells us which minigames tables play the most.</p>
       <h3>3.6 Crashes (Firebase Crashlytics)</h3>
       <p>When the app crashes, Crashlytics receives a technical report: the error, where in the code it happened, app version, device model and OS, and an installation identifier. We use it only to fix bugs.</p>
       <h3>3.7 Ads (Google AdMob)</h3>
@@ -129,6 +137,7 @@
       </ul>
       <p>How you stay in control:</p>
       <ul>
+      <li><strong>Age:</strong> on first launch, Aloha asks whether you are under 18 or 18 or older. Under 18 (or with no answer), ads are <strong>always non-personalized</strong>, with Google's teen treatment, and the app does not show the tracking prompt. The answer stays only on the device.</li>
       <li><strong>iOS:</strong> before the system prompt, Aloha explains what it is for; you can decline without losing anything in the game. Without permission, ads do not use the IDFA.</li>
       <li><strong>Android:</strong> you can delete or reset the advertising ID and turn off ad personalization in your device's Google settings.</li>
       <li><strong>Europe, UK and Switzerland:</strong> a Google consent form appears before any ad. You can change your choice later in <strong>Settings → Ad choices</strong>.</li>
@@ -163,6 +172,10 @@
       <tr>
       <td>Usage metrics</td>
       <td>Consent, by enabling the setting</td>
+      </tr>
+      <tr>
+      <td>Anonymous minigame count</td>
+      <td>Statistics with no personal data; legitimate interest in improving the Party</td>
       </tr>
       <tr>
       <td>Crash reports</td>
@@ -276,6 +289,10 @@
       <tr>
       <td>Consented usage metrics</td>
       <td>Up to 3 months in Cloudflare Analytics Engine, without a person or installation identifier in the metrics dataset</td>
+      </tr>
+      <tr>
+      <td>Anonymous minigame count</td>
+      <td>Up to 3 months in Cloudflare Analytics Engine, without a person, installation or room identifier</td>
       </tr>
       <tr>
       <td>Crash reports</td>
