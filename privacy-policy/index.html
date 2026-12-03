@@ -17,7 +17,7 @@
     <h1>Política de Privacidade do Aloha</h1>
   </div>
 
-  <p class="updated">Última atualização: 22 de outubro de 2026</p>
+  <p class="updated">Última atualização: 30 de novembro de 2026</p>
   <nav class="language-links" aria-label="Idiomas">
     <a href="../privacy-policy/" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português</a> · <a href="../privacy-policy/en/" hreflang="en" lang="en">English</a> · <a href="../privacy-policy/es/" hreflang="es" lang="es">Español</a>
   </nav>
@@ -61,6 +61,10 @@
       <tr>
       <td>Ajustes (som, música, vibração, idioma, guias já vistos)</td>
       <td>Lembrar suas preferências</td>
+      </tr>
+      <tr>
+      <td>Lembretes agendados (o desafio diário e o convite de fim de semana, só se você ligar em Ajustes e permitir as notificações) e o último dia em que o app abriu</td>
+      <td>Avisar no horário, no próprio aparelho; nada vai para o servidor</td>
       </tr>
       <tr>
       <td>Nomes dos lugares no modo “um só celular” (opcionais)</td>
@@ -114,10 +118,14 @@
       <li>início e fim de partida e criação de Party: modo, jogo, número de jogadores e duração;</li>
       <li>abertura da tela de compra e de onde veio, compra (qual plano), restauração;</li>
       <li>pedido de avaliação à loja e número de partidas concluídas até esse pedido;</li>
-      <li>recompensas recebidas (qual recurso).</li>
+      <li>recompensas recebidas (qual recurso);</li>
+      <li>lembretes do desafio diário: se o convite apareceu e de onde veio (desafio concluído ou fim de uma Party, primeira vez ou repetição), se você ativou, fechou ou o sistema negou a permissão, se ligou ou desligou o interruptor dos Ajustes e o tipo da notificação tocada (diária ou de fim de semana);</li>
+      <li>saída de uma Party: se chegou ao final, se o anfitrião a encerrou ou se você saiu no meio, em qual tipo de minigame e em qual posição da sequência (por exemplo, 3 de 8);</li>
+      <li>troca de par na Na Mesma Onda num celular só: qual par do catálogo foi trocado, pelo código dele (por exemplo, pt-0012), nunca um par escrito pela mesa.</li>
       </ul>
       <p>O servidor aceita apenas os tipos e parâmetros permitidos. No conjunto de métricas da Cloudflare, guardamos nomes de eventos, categorias e contagens; <strong>não guardamos identificador da instalação, IP, apelidos, nomes, códigos de sala nem textos digitados</strong>. O IP é usado transitoriamente para limitar abusos na entrada do servidor e pode constar em registros técnicos da borda da Cloudflare (seção 3.4).</p>
       <p>Sem uma escolha afirmativa <strong>na abertura atual do app</strong>, nenhuma métrica de uso é enviada, em qualquer região. O ajuste começa desligado a cada abertura e você precisa ativá-lo novamente se quiser compartilhar dados de uso. Não guardamos uma autorização positiva para restaurá-la automaticamente; isso evita religar a coleta com um estado antigo após uma falha ao gravar a revogação. A escolha de versões anteriores que usavam Firebase Analytics também não é aproveitada. Não guardamos eventos anteriores para enviá-los depois. Você pode revogar a escolha em <strong>Ajustes → Compartilhar dados de uso</strong>; novos envios param imediatamente. A escolha de anúncios do Google é separada e não ativa métricas de uso.</p>
+      <p><strong>Contagem anônima dos minigames da Aloha Party.</strong> Separado do ajuste acima, o próprio servidor, que já conduz a Party, conta cada minigame jogado até o fim: qual minigame, se a Party era a de demonstração e quantas pessoas jogaram (sem contar bots). Essa contagem não sai do seu celular, não depende do ajuste e <strong>não guarda identificador da instalação, IP, apelidos, nomes nem código da sala</strong>; não há como ligá-la a você. Serve para saber quais minigames as mesas mais jogam.</p>
       <h3>3.6 Falhas (Firebase Crashlytics)</h3>
       <p>Quando o app falha, o Crashlytics recebe um relatório técnico: o erro, a sequência de código onde ocorreu, versão do app, modelo e sistema do aparelho, e um identificador da instalação. Usamos isso só para corrigir erros.</p>
       <h3>3.7 Anúncios (Google AdMob)</h3>
@@ -129,6 +137,7 @@
       </ul>
       <p>Como você controla:</p>
       <ul>
+      <li><strong>Idade:</strong> na primeira abertura, o Aloha pergunta se você tem menos de 18 anos ou 18 ou mais. Com menos de 18 (ou sem resposta), os anúncios são <strong>sempre não personalizados</strong>, com o tratamento para adolescentes do Google, e o app não faz o pedido de rastreamento. A resposta fica só no aparelho.</li>
       <li><strong>iOS:</strong> antes do pedido do sistema, o Aloha explica para que serve; você pode recusar sem perder nada no jogo. Sem permissão, os anúncios não usam o IDFA.</li>
       <li><strong>Android:</strong> você pode apagar ou zerar o ID de publicidade e desligar a personalização nas configurações do Google do aparelho.</li>
       <li><strong>Europa, Reino Unido e Suíça:</strong> um formulário de consentimento do Google aparece antes de qualquer anúncio. Você pode mudar sua escolha depois em <strong>Ajustes → Escolhas de anúncios</strong>.</li>
@@ -163,6 +172,10 @@
       <tr>
       <td>Métricas de uso</td>
       <td>Consentimento (art. 7º, I), ao ativar o ajuste</td>
+      </tr>
+      <tr>
+      <td>Contagem anônima dos minigames</td>
+      <td>Estatística sem dado pessoal; legítimo interesse (art. 7º, IX) em melhorar a Party</td>
       </tr>
       <tr>
       <td>Relatórios de falha</td>
@@ -275,6 +288,10 @@
       <tr>
       <td>Métricas de uso consentidas</td>
       <td>Até 3 meses no Cloudflare Analytics Engine; sem identificador de pessoa ou instalação no conjunto de métricas</td>
+      </tr>
+      <tr>
+      <td>Contagem anônima dos minigames</td>
+      <td>Até 3 meses no Cloudflare Analytics Engine, sem identificador de pessoa, instalação ou sala</td>
       </tr>
       <tr>
       <td>Relatórios de falha</td>
