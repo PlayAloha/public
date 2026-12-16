@@ -1,7 +1,7 @@
 const schema = {
   event: ['page_view', 'game_select', 'section_view', 'store_click', 'download_intent', 'qr_open', 'install_dismiss'],
-  target: ['home', 'impostor', 'na-mesma-onda', 'duvido', 'na-testa', 'quem-sou-eu', 'resposta-falsa', 'contato', 'party', 'daily', 'jogos', 'diario', 'baixar', 'ios', 'android', 'desktop', 'download', 'guide'],
-  placement: ['page', 'hero', 'footer', 'catalog', 'install', 'bar', 'guide'],
+  target: ['home', 'impostor', 'na-mesma-onda', 'duvido', 'na-testa', 'quem-sou-eu', 'resposta-falsa', 'contato', 'party', 'daily', 'jogos', 'diario', 'baixar', 'inicio', 'guias', 'ios', 'android', 'desktop', 'download', 'guide'],
+  placement: ['page', 'hero', 'footer', 'site-footer', 'catalog', 'install', 'bar', 'guide'],
   source: ['instagram', 'tiktok', 'facebook', 'youtube', 'kwai', 'whatsapp', 'google', 'linktree', 'qr', 'newsletter', 'email', 'app', 'direct', 'other'],
   medium: ['social', 'paid_social', 'cpc', 'organic', 'referral', 'qr', 'bio', 'story', 'email', 'share', 'none'],
   // Campaign and creative names come from our own ad links: short lowercase slugs only.

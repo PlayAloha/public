@@ -60,7 +60,7 @@ if (APP_STORE_PROVIDER_TOKEN) document.querySelectorAll('[data-store="ios"]').fo
 });
 function track(event, target = 'home', placement = 'page') {
   if (consent !== 'granted' || privacySignal) return;
-  fetch(new URL('api/events', document.baseURI), {
+  fetch('/api/events', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', keepalive: true,
     body: JSON.stringify({ event, target, placement, source, medium, campaign, content, referrer, consent: true }),
   }).catch(() => {}); // Analytics never block a store link or an interaction.
