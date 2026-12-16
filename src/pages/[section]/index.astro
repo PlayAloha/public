@@ -1,0 +1,22 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { allPages, SECTIONS, SITE, crumbs } from '../../lib/site.mjs';
+
+export async function getStaticPaths() {
+  const pages = await allPages();
+  return Object.keys(SECTIONS).map((section) => ({ params: { section }, props: { section, pages: pages.filter((page) => page.section === section) } }));
+}
+const { section: name, pages } = Astro.props;
+const section = SECTIONS[name];
+const url = `/${name}/`;
+const jsonld = [
+  crumbs([['Aloha', '/'], [section.label, url]]),
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: section.title, description: section.intro, url: `${SITE}${url}`, hasPart: pages.map((page) => ({ '@type': 'Article', headline: page.h1, url: `${SITE}${page.url}` })) },
+];
+---
+<Guide title={`${section.title} | Aloha`} description={section.intro} url={url} jsonld={jsonld} type="website">
+  <section class="index-hero"><p class="crumbs"><a href="/">Aloha</a> / {section.label}</p><PageTitle text={section.title} /><p class="lead">{section.intro}</p></section>
+  <section class="guide-list cards-index">{pages.map((page) => <GuideCard page={page} />)}</section>
+</Guide>

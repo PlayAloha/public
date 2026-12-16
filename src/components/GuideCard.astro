@@ -1,0 +1,8 @@
+---
+import { SECTIONS } from '../lib/site.mjs';
+const { page } = Astro.props;
+---
+<a class="guide-item" href={page.url}>
+  {page.art && <img src={page.art} width="120" height="120" alt="" loading="lazy">}
+  <span><small>{SECTIONS[page.section].label}{page.players && ` · ${page.players}`}</small><strong>{page.h1}</strong><em>{page.description}</em></span>
+</a>

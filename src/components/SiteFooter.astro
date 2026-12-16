@@ -1,0 +1,42 @@
+---
+import StoreRow from './StoreRow.astro';
+import { UI, LEGAL } from '../i18n/ui.mjs';
+const { lang = 'pt' } = Astro.props;
+const f = UI[lang].footer;
+const n = UI[lang].notice;
+const help = [LEGAL.support[lang], LEGAL.privacy[lang], LEGAL.terms[lang], LEGAL.deletion[lang]];
+// Each network in its own colors, drawn here so the page loads no third-party files.
+const SOCIAL = [
+  ['Instagram', 'https://www.instagram.com/play.aloha/', '<defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#ig)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r="1" fill="#fff"/>'],
+  ['TikTok', 'https://www.tiktok.com/@play.aloha', '<rect width="24" height="24" rx="6.5" fill="#111"/><g transform="translate(-.6 -.4) scale(.86) translate(2 2)"><path fill="#25f4ee" transform="translate(-.8 -.6)" d="M15.2 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.5a5.9 5.9 0 1 0 5 5.8V9a7.2 7.2 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-4.3-4.3z"/><path fill="#fe2c55" transform="translate(.8 .6)" d="M15.2 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.5a5.9 5.9 0 1 0 5 5.8V9a7.2 7.2 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-4.3-4.3z"/><path fill="#fff" d="M15.2 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.5a5.9 5.9 0 1 0 5 5.8V9a7.2 7.2 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-4.3-4.3z"/></g>'],
+  ['YouTube', 'https://www.youtube.com/@JogueAloha', '<rect width="24" height="24" rx="6.5" fill="#ff0033"/><path fill="#fff" d="M9.6 7.8v8.4l7-4.2z"/>'],
+];
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="/assets/landing/logo.webp" width="390" height="390" alt="Aloha" loading="lazy">
+      <p>{f.tagline}</p>
+      <ul class="social" aria-label={f.social}>
+        {SOCIAL.map(([name, url, icon]) => <li><a href={url} rel="noopener" aria-label={name}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon} /></a></li>)}
+      </ul>
+    </div>
+    <nav class="footer-col" aria-label={f.gamesNav}>
+      <b>{f.gamesTitle}</b>
+      {f.games.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+    <nav class="footer-col" aria-label={f.helpNav}>
+      <b>{f.helpTitle}</b>
+      {help.map((href, index) => <a href={href}>{f.help[index]}</a>)}
+      <button type="button" id="privacy-settings">{f.prefs}</button>
+    </nav>
+    <div class="footer-stores"><b>{f.stores}</b><StoreRow lang={lang} placement="site-footer" /></div>
+  </div>
+  <p class="wrap footer-copy">© 2026 Aloha</p>
+</footer>
+<aside class="privacy-notice" id="privacy-notice" aria-labelledby="privacy-title" data-dnt-title={n.dntTitle} data-dnt-text={n.dntText} data-ok={n.ok} hidden>
+  <h2 id="privacy-title">{n.title}</h2>
+  <p>{n.text}</p>
+  <a href={`${LEGAL.privacy[lang]}#site`}>{n.how}</a>
+  <div><button class="btn btn-sm" id="analytics-accept" type="button"><span>{n.accept}</span></button><button class="quiet-button" id="analytics-decline" type="button">{n.decline}</button></div>
+</aside>

@@ -1,0 +1,22 @@
+---
+// Guides, blog and changelog: the shared shell plus a store band at the end of every page.
+import Base from './Base.astro';
+import StoreRow from '../components/StoreRow.astro';
+const props = Astro.props;
+---
+<Base {...props}>
+  <slot />
+  <section class="section download scene" id="baixar" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="download-stage" aria-hidden="true">
+        <span class="download-tag">Grátis</span>
+        <span class="rays"></span>
+        <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span>
+        <img class="download-art" src="/assets/landing/logo.webp" width="390" height="390" alt="" loading="lazy">
+      </div>
+      <h2 id="cta-title" class="section-title">Bora <span class="k">jogar?</span></h2>
+      <p>No iPhone e no Android.</p>
+      <StoreRow placement="guide" />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,193 @@
+---
+// The home page in any of the three languages. Portuguese keeps links to the guides; English and Spanish don't.
+import Base from '../layouts/Base.astro';
+import StoreRow from './StoreRow.astro';
+import GuideCard from './GuideCard.astro';
+import { GAMES, RATING } from '../lib/games.mjs';
+import { allPages, SITE } from '../lib/site.mjs';
+import { HOME, GAME_TEXT, MINIGAMES as MG, LEGAL, STORE_LINKS, LANG_META, home } from '../i18n/ui.mjs';
+
+const { lang = 'pt' } = Astro.props;
+const t = HOME[lang];
+const pt = lang === 'pt';
+const base = home(lang);
+const guides = pt ? (await allPages()).filter((page) => page.section !== 'jogos').slice(0, 3) : [];
+const games = GAMES.map((game) => (pt ? game : { ...game, name: GAME_TEXT[lang][game.id][0], pitch: GAME_TEXT[lang][game.id][1] }));
+// Each game keeps a soft glow in its own color behind the tiki; the rest of the page uses the app palette.
+const COLORS = { impostor: '#e8304a', 'na-mesma-onda': '#18b3a6', 'na-testa': '#ffb12e', 'quem-sou-eu': '#9b5cff', 'resposta-falsa': '#ff4fb0', duvido: '#f4771e', contato: '#3ddc5c' };
+const MINIGAMES = MG[lang];
+const START = 5;
+const MARQUEE = t.marquee;
+const mode = (game) => (game.local && game.connected ? t.modes[0] : game.local ? t.modes[1] : t.modes[2]);
+const faq = t.faq;
+const alternates = { pt: '/', en: '/en/', es: '/es/' };
+const jsonld = [{
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Aloha', url: `${SITE}/`, logo: `${SITE}/assets/landing/logo.webp`, sameAs: ['https://www.instagram.com/play.aloha/', 'https://www.tiktok.com/@play.aloha', 'https://www.youtube.com/@JogueAloha'] },
+    { '@type': 'WebSite', '@id': `${SITE}${base}#site`, name: 'Aloha', url: `${SITE}${base}`, inLanguage: LANG_META[lang].html, publisher: { '@id': `${SITE}/#org` } },
+    { '@type': 'MobileApplication', name: 'Aloha', applicationCategory: 'GameApplication', applicationSubCategory: 'Party game', operatingSystem: 'iOS, Android', inLanguage: LANG_META[lang].html, description: `${t.appDescription}: ${games.map((game) => game.name).join(', ')}, Aloha Party.`, url: `${SITE}${base}`, installUrl: [STORE_LINKS[lang].ios, STORE_LINKS[lang].android], offers: { '@type': 'Offer', price: '0', priceCurrency: t.currency }, publisher: { '@id': `${SITE}/#org` } },
+    { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+}];
+---
+<Base home lang={lang} alternates={alternates} title={t.title} description={t.description} url={base} type="website" jsonld={jsonld}>
+  <Fragment slot="head">
+    <link rel="preload" href="/assets/landing/stage.webp" as="image" fetchpriority="high">
+  </Fragment>
+
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <img class="hero-stage" src="/assets/landing/stage.webp" width="1024" height="1536" fetchpriority="high" alt="">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1 id="hero-title" data-m="hero-title"><span class="line">{t.hero[0]}</span> <span class="line k">{t.hero[1]}</span></h1>
+        <p class="hero-lead" data-m="hero-fade">{t.lead}</p>
+        <div class="hero-cta" data-placement="hero" data-m="hero-fade">
+          <StoreRow lang={lang} placement="hero" device id="hero-download" />
+          <p class="hero-meta">{RATING && <span class="rating">★ {RATING.value} na {RATING.store}</span>}<span>{t.free}</span><a class="link" href="#jogos">{t.seeGames}</a></p>
+        </div>
+      </div>
+      <div class="hero-art" data-m="hero-art">
+        <img src="/assets/landing/party.webp" width="1254" height="1254" alt={t.partyArtAlt}>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="band-track">{[...MARQUEE, ...MARQUEE].map((name) => <span>{name}<img src="/assets/landing/hibisco.webp" width="160" height="160" alt=""></span>)}</div></div>
+
+  <section class="section games scene" id="jogos" aria-labelledby="games-title">
+    <div class="wrap">
+      <h2 id="games-title" class="section-title" data-m="title"><span class="nowrap">{t.gamesTitle[0]}</span> <span class="k">{t.gamesTitle[1]}</span></h2>
+      <div class="picker" data-picker>
+        <div class="picker-q picker-people">
+          <span class="picker-label" id="people-label">{t.people}</span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label={t.less}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <output id="people-count" aria-labelledby="people-label">4</output>
+            <button type="button" data-step="1" aria-label={t.more}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+          <div class="seats" aria-hidden="true"></div>
+        </div>
+        <div class="picker-q picker-phones">
+          <span class="picker-label" id="phones-label">{t.phones}</span>
+          <div class="seg" role="group" aria-labelledby="phones-label">
+            <button type="button" data-phones="any" aria-pressed="true">{t.phoneOpts[0]}</button>
+            <button type="button" data-phones="local" aria-pressed="false">{t.phoneOpts[1]}</button>
+            <button type="button" data-phones="connected" aria-pressed="false">{t.phoneOpts[2]}</button>
+          </div>
+        </div>
+        <p class="picker-result" aria-live="polite" data-one={t.fitOne} data-many={t.fitMany}><b>8</b> <span>{t.fitMany}</span></p>
+      </div>
+      <div class="game-grid">
+        {games.map((game) => (
+          <a class="game-card" style={`--c:${COLORS[game.id]}`} href={pt ? `/jogos/${game.id}/` : '#baixar'} data-game={game.id} data-local={String(game.local)} data-connected={String(game.connected)} data-min={game.min} data-max={game.max}>
+            <span class="card-art"><img src={`/assets/landing/${game.id}.webp`} width="384" height="384" alt="" loading="lazy"></span>
+            <strong>{game.name}</strong>
+            <em>{game.pitch}</em>
+            <span class="tags"><span class="tag">{t.players(game)}</span><span class="tag">{mode(game)}</span></span>
+          </a>
+        ))}
+        <a class="game-card" style="--c:#ffd35a" href="#party" data-game="party" data-local="false" data-connected="true" data-min="2" data-max="99">
+          <span class="card-art"><img src="/assets/landing/mg-frutas.webp" width="576" height="576" alt="" loading="lazy"></span>
+          <strong>Aloha Party</strong>
+          <em>{t.partyPitch}</em>
+          <span class="tags"><span class="tag">{t.modes[2]}</span><span class="tag">Premium</span></span>
+        </a>
+      </div>
+      {t.rules && <p class="more-link"><a class="link" href="/jogos/">{t.rules}</a></p>}
+    </div>
+  </section>
+
+  <section class="section party scene" id="party" aria-labelledby="party-title">
+    <div class="parrot" aria-hidden="true"><img src="/assets/landing/parrot-1.webp" width="512" height="512" alt=""><img src="/assets/landing/parrot-2.webp" width="512" height="512" alt=""><img src="/assets/landing/parrot-3.webp" width="512" height="512" alt=""></div>
+    <div class="wrap party-head">
+      <span class="chip">Aloha Party</span>
+      <h2 id="party-title" class="section-title" data-m="title">{t.partyTitle[0]} <span class="k">{t.partyTitle[1]}</span></h2>
+      <p class="section-lead">{t.partyLead}</p>
+    </div>
+    <div class="varal" data-varal>
+      <ul class="varal-track" role="list" aria-label={t.varal}>
+        {[0, 1, 2, 3, 4].flatMap((copy) => MINIGAMES.map(([id, name, line, goal], index) => (
+          <li aria-hidden={copy === 2 ? undefined : 'true'} data-copy={copy}><button type="button" class="mg" data-mg={id} data-line={line} data-goal={goal} data-index={index} tabindex={copy === 2 ? undefined : '-1'} aria-pressed={String(copy === 2 && index === START)}>
+            <span class="mg-plaque"><img src={`/assets/landing/varal/${id}.webp`} width="288" height="288" alt="" loading="lazy"></span>
+            <span class="mg-name">{name}</span>
+          </button></li>
+        )))}
+      </ul>
+    </div>
+    <div class="wrap party-stage">
+      <figure class="phone" data-m="party-phone">
+        <div class="phone-screen"><video muted loop playsinline preload="none" data-mg={MINIGAMES[START][0]} poster={`/assets/landing/mg/${MINIGAMES[START][0]}.webp`} width="330" height="718" data-playing={t.playing} aria-label={`${MINIGAMES[START][1]} ${t.playing}`} src={`/assets/landing/mg/${MINIGAMES[START][0]}.mp4`}></video></div>
+        <img class="phone-frame" src="/assets/landing/frame-iphone-orange.webp" width="440" height="900" alt="" loading="lazy">
+      </figure>
+      <div class="mg-card" aria-live="polite">
+        <span class="mg-count">{t.count[0]} <b>{START + 1}</b> {t.count[1]}</span>
+        <h3 class="mg-title">{MINIGAMES[START][1]}</h3>
+        <p class="mg-line">{MINIGAMES[START][2]}</p>
+        <p class="mg-goal">{MINIGAMES[START][3]}</p>
+        <ul class="mg-facts">{t.facts.map((fact) => <li>{fact}</li>)}</ul>
+        {t.partyHow && <a class="link" href="/jogos/aloha-party/" data-interest="party">{t.partyHow}</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section daily scene" id="diario" aria-labelledby="daily-title">
+    <div class="wrap daily-grid">
+      <div class="daily-copy">
+        <span class="chip">{t.dailyChip}</span>
+        <h2 id="daily-title" class="section-title" data-m="title">{t.dailyTitle[0]} <span class="k">{t.dailyTitle[1]}</span></h2>
+        <p class="section-lead">{t.dailyLead}</p>
+        {t.dailyHow && <a class="link" href="/jogos/desafio-diario/" data-interest="daily">{t.dailyHow}</a>}
+      </div>
+      <div class="daily-phones" data-m="phones">
+        <figure><img src="/assets/landing/phone-palavra.webp" width="900" height="1840" loading="lazy" alt={t.daily[0][2]}><figcaption><b>{t.daily[0][0]}</b> {t.daily[0][1]}</figcaption></figure>
+        <figure><img src="/assets/landing/phone-radar.webp" width="900" height="1742" loading="lazy" alt={t.daily[1][2]}><figcaption><b>{t.daily[1][0]}</b> {t.daily[1][1]}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  {t.guidesTitle && <section class="section guides-teaser scene" id="guias" aria-labelledby="guides-title">
+    <div class="wrap">
+    <h2 id="guides-title" class="section-title" data-m="title">{t.guidesTitle[0]} <span class="k">{t.guidesTitle[1]}</span></h2>
+    <div class="guide-list">{guides.map((page) => <GuideCard page={page} />)}</div>
+    <p class="more-link"><a class="link" href="/blog/">{t.guidesAll}</a></p>
+    </div>
+  </section>}
+
+  <section class="section faq scene" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-side">
+        <img src="/assets/landing/quem-sou-eu.webp" width="384" height="384" alt="" loading="lazy">
+        <h2 id="faq-title" class="section-title" data-m="title">{t.faqTitle[0]} <span class="k">{t.faqTitle[1]}</span></h2>
+        <p>{t.faqMiss}</p>
+        <a class="link" href={LEGAL.support[lang]}>{t.faqSupport}</a>
+      </div>
+      <div class="faq-list">
+        {faq.map(([q, a]) => <details name="faq"><summary>{q}</summary><p>{a}</p></details>)}
+        <details name="faq"><summary>{t.faqHelp[0]}</summary><p>{t.faqHelp[1]} <a href={LEGAL.support[lang]}>{t.faqHelp[2]}</a>, {t.faqHelp[3]} <a href={LEGAL.privacy[lang]}>{t.faqHelp[4]}</a> {t.faqHelp[5]} <a href={LEGAL.deletion[lang]}>{t.faqHelp[6]}</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section download scene" id="baixar" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="download-stage" aria-hidden="true">
+        <span class="download-tag">{t.downloadTag}</span>
+        <span class="rays"></span>
+        <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span>
+        <img class="download-art" data-m="logo" src="/assets/landing/logo.webp" width="390" height="390" alt="" loading="lazy">
+      </div>
+      <h2 id="download-title" class="section-title" data-m="title">{t.downloadTitle[0]} <span class="k">{t.downloadTitle[1]}</span></h2>
+      <p>{t.downloadLead}</p>
+      <StoreRow lang={lang} placement="footer" />
+      <div class="qr">
+        <button class="link qr-toggle" type="button" aria-expanded="false" aria-controls="qr-panel">{t.qr}</button>
+        <div class="qr-panel" id="qr-panel" hidden><img src="/assets/landing/download-qr.svg" width="132" height="132" alt={t.qrAlt}><p>{t.qrText}</p></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/home-motion.js';
+</script>

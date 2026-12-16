@@ -1,0 +1,52 @@
+---
+// Shell shared by every page: SEO head, header, shortcut dock, footer, consent notice and the site script.
+import Dock from '../components/Dock.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE } from '../lib/site.mjs';
+import { LANG_META, UI } from '../i18n/ui.mjs';
+// alternates: the same page in other languages ({ pt, en, es } → path), for hreflang and the language switch.
+const { title, description, url, jsonld = [], image = null, type = 'article', home = false, lang = 'pt', alternates = null } = Astro.props;
+const meta = LANG_META[lang];
+const cover = image ?? `/assets/landing/social-${lang}.jpg`;
+---
+<!doctype html>
+<html lang={meta.html} class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0805">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={`${SITE}${url}`}>
+<meta property="og:type" content={type}>
+<meta property="og:locale" content={meta.og}>
+{alternates && Object.entries(alternates).map(([code, path]) => <link rel="alternate" hreflang={LANG_META[code].html} href={`${SITE}${path}`} />)}
+{alternates && <link rel="alternate" hreflang="x-default" href={`${SITE}${alternates.pt}`} />}
+<meta property="og:site_name" content="Aloha">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={`${SITE}${url}`}>
+<meta property="og:image" content={`${SITE}${cover}`}>
+<meta property="og:image:width" content={image ? undefined : '1200'}>
+<meta property="og:image:height" content={image ? undefined : '630'}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6793700961">
+<link rel="icon" type="image/webp" href="/assets/landing/logo.webp">
+<link rel="preload" href="/assets/LuckiestGuy-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<slot name="head" />
+<link rel="stylesheet" href="/assets/site.css">
+<script is:inline src="/assets/boot.js"></script>
+<script is:inline src="/assets/site.js" type="module"></script>
+{jsonld.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
+</head>
+<body class={home ? 'home' : 'page'}>
+<a class="skip-link" href="#conteudo">{UI[lang].skip}</a>
+<SiteHeader home={home} lang={lang} alternates={alternates} />
+<main id="conteudo">
+<slot />
+</main>
+<SiteFooter lang={lang} />
+<Dock home={home} lang={lang} />
+</body>
+</html>

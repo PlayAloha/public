@@ -1,0 +1,11 @@
+---
+// Page titles in the home's voice: the plain part in cream, the punch line in the app's gold letters.
+// "Impostor: como jogar" splits at the colon; a title without one highlights its last word.
+const { text, tag = 'h1' } = Astro.props;
+const colon = text.indexOf(':');
+const cut = colon > 0 ? colon + 1 : text.lastIndexOf(' ') + 1;
+const plain = text.slice(0, cut).trim();
+const punch = text.slice(cut).trim();
+const Tag = tag;
+---
+<Tag class="section-title page-title">{plain && <>{plain} </>}<span class="k">{punch}</span></Tag>

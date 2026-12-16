@@ -1,0 +1,32 @@
+---
+// Support and legal pages. Their text lives in src/legal/*.html exactly as approved (the stores link to these
+// addresses); this only lifts the title, lead, date and sections into the site's shell.
+import Base from '../layouts/Base.astro';
+import PageTitle from './PageTitle.astro';
+import { LEGAL, UI, home } from '../i18n/ui.mjs';
+const files = import.meta.glob('../legal/**/*.html', { query: '?raw', import: 'default', eager: true });
+// page: support | privacy | terms | deletion. The file is named after the page's own address in that language.
+const { page, lang = 'pt' } = Astro.props;
+const url = LEGAL[page][lang];
+const slug = url.split('/').filter(Boolean).pop();
+const raw = files[lang === 'pt' ? `../legal/${slug}.html` : `../legal/${lang}/${slug}.html`];
+const pick = (re) => raw.match(re)?.[1]?.trim() ?? '';
+const title = pick(/<title>([^<]*)<\/title>/);
+const description = pick(/<meta name="description" content="([^"]*)"/);
+const h1 = pick(/<h1>([^<]*)<\/h1>/);
+const lead = pick(/<p class="lead">([^<]*)<\/p>/);
+const updated = pick(/<p class="updated">([^<]*)<\/p>/);
+const hero = raw.indexOf('</div>', raw.indexOf('class="hero"'));
+let body = raw.slice(hero + 6, raw.indexOf('<footer>'));
+body = body.replace(/<p class="updated">[^<]*<\/p>/, '').replace(/ style="[^"]*"/g, '').replace(/href="\.\.\//g, 'href="/');
+---
+<Base lang={lang} alternates={LEGAL[page]} title={title} description={description} url={url} type="website">
+  <section class="page-hero">
+    <p class="crumbs"><a href={home(lang)}>Aloha</a> / <a href={LEGAL.support[lang]}>{UI[lang].help}</a></p>
+    <img class="article-art" src="/assets/landing/logo.webp" width="390" height="390" alt="">
+    <PageTitle text={h1} />
+    {lead && <p class="lead">{lead}</p>}
+    {updated && <p class="byline">{updated}</p>}
+  </section>
+  <div class="legal-body" set:html={body} />
+</Base>

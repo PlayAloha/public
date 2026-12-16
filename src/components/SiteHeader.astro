@@ -1,0 +1,16 @@
+---
+// Logo, the guide links (Portuguese) or section links (English, Spanish), and the language switch.
+import { UI, LANGS, LANG_META, home as homeOf } from '../i18n/ui.mjs';
+const { home = false, lang = 'pt', alternates = null } = Astro.props;
+const t = UI[lang];
+const target = (code) => alternates?.[code] ?? homeOf(code);
+---
+<header class="site-header">
+  <a class="brand" href={home ? '#inicio' : homeOf(lang)} aria-label={t.brand}><img src="/assets/landing/logo.webp" width="390" height="390" alt="Aloha!"></a>
+  <div class="header-end">
+    <nav class="header-nav" aria-label={t.mainNav}>{t.nav.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
+    <nav class="langs" aria-label={t.langNav}>
+      {LANGS.map((code) => <a href={target(code)} hreflang={LANG_META[code].html} lang={LANG_META[code].html} aria-current={code === lang ? 'true' : undefined} title={LANG_META[code].name}>{LANG_META[code].label}</a>)}
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,12 @@
+---
+// Official store badges, in the page's language. With `device`, a phone sees only its own store (boot.js marks
+// the platform before paint); computers and pages without JavaScript see both.
+import { STORE_LINKS, BADGES } from '../i18n/ui.mjs';
+const { placement = 'footer', device = false, id, lang = 'pt' } = Astro.props;
+const links = STORE_LINKS[lang];
+const [ios, android] = [BADGES[lang].ios, BADGES[lang].android];
+---
+<div class:list={['store-row', { 'store-row-device': device }]} data-placement={placement} id={id}>
+  <a data-store="ios" href={links.ios}><img src={ios[0]} width={ios[1]} height={ios[2]} alt={ios[3]}></a>
+  <a data-store="android" href={links.android}><img src={android[0]} width={android[1]} height={android[2]} alt={android[3]}></a>
+</div>

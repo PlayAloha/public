@@ -1,0 +1,44 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { allPages, SECTIONS, SITE, ORG, crumbs, isoDate, dateBR } from '../../lib/site.mjs';
+
+export async function getStaticPaths() {
+  const pages = await allPages();
+  return pages.map((page) => ({ params: { section: page.section, slug: page.slug }, props: { page, pages } }));
+}
+const { page, pages } = Astro.props;
+const section = SECTIONS[page.section];
+const changed = page.updated ?? page.date;
+const related = pages.filter((other) => other !== page && (other.section === page.section || other.section === 'jogos')).slice(0, 3);
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, description: page.description, datePublished: isoDate(page.date), dateModified: isoDate(changed), inLanguage: 'pt-BR', image: page.art ? `${SITE}${page.art}` : undefined, author: ORG, publisher: ORG, mainEntityOfPage: `${SITE}${page.url}`, about: page.game ? { '@type': 'Game', name: page.game } : undefined },
+  crumbs([['Aloha', '/'], [section.label, `/${page.section}/`], [page.h1, page.url]]),
+];
+if (page.faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/\*\*?|\[|\]\([^)]*\)/g, '') } })) });
+---
+<Guide title={`${page.title} | Aloha`} description={page.description} url={page.url} jsonld={jsonld} image={page.art}>
+  <article class="article">
+    <header class="article-hero">
+      <p class="crumbs"><a href="/">Aloha</a> / <a href={`/${page.section}/`}>{section.label}</a></p>
+      {page.art && <img class="article-art" src={page.art} width="240" height="240" alt="">}
+      <PageTitle text={page.h1} />
+      <p class="lead">{page.description}</p>
+      {(page.players || page.mode) && (
+        <ul class="facts">
+          {page.players && <li><b>Jogadores</b>{page.players}</li>}
+          {page.mode && <li><b>Como joga</b>{page.mode}</li>}
+        </ul>
+      )}
+      <p class="byline">Atualizado em <time datetime={isoDate(changed)}>{dateBR(changed)}</time></p>
+    </header>
+    {page.toc.length > 2 && (
+      <nav class="toc" aria-label="Nesta página"><b>Nesta página</b>{page.toc.map((item) => <a href={`#${item.id}`}>{item.text}</a>)}</nav>
+    )}
+    <div class="prose" set:html={page.html} />
+  </article>
+  {related.length > 0 && (
+    <section class="related" aria-labelledby="related-title"><h2 id="related-title" class="section-title">Leia <span class="k">também</span></h2><div class="guide-list">{related.map((other) => <GuideCard page={other} />)}</div></section>
+  )}
+</Guide>
