@@ -10,7 +10,7 @@ let consent = privacySignal ? 'denied' : storage.get('aloha-metrics');
 let visited = false;
 const params = new URLSearchParams(location.search);
 // Only short campaign labels are sent: no raw URLs, click ids, query strings or free text.
-const SOURCES = ['instagram', 'tiktok', 'facebook', 'youtube', 'kwai', 'whatsapp', 'google', 'linktree', 'qr', 'newsletter', 'email', 'app'];
+const SOURCES = ['instagram', 'tiktok', 'facebook', 'youtube', 'kwai', 'whatsapp', 'google', 'linktree', 'qr', 'newsletter', 'email', 'app', 'chatgpt', 'perplexity', 'bing', 'claude'];
 const MEDIUMS = ['social', 'paid_social', 'cpc', 'organic', 'referral', 'qr', 'bio', 'story', 'email', 'share'];
 const slug = (value) => {
   const clean = (value || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s.]+/g, '-');
@@ -31,11 +31,15 @@ try {
   else if (/(^|\.)(whatsapp\.com|wa\.me)$/.test(host)) referrer = 'whatsapp';
   else if (/(^|\.)(linktr\.ee|linktree\.com)$/.test(host)) referrer = 'linktree';
   else if (/(^|\.)google\.[a-z.]+$/.test(host)) referrer = 'google';
+  else if (/(^|\.)(chatgpt\.com|openai\.com)$/.test(host)) referrer = 'chatgpt';
+  else if (/(^|\.)perplexity\.ai$/.test(host)) referrer = 'perplexity';
+  else if (/(^|\.)(bing\.com|copilot\.microsoft\.com)$/.test(host)) referrer = 'bing';
+  else if (/(^|\.)claude\.ai$/.test(host)) referrer = 'claude';
   else referrer = 'other';
 } catch { if (inApp) referrer = inApp; }
 // Ad click ids are only checked for presence, never sent.
 const adNetwork = params.has('fbclid') ? 'facebook' : params.has('gclid') || params.has('gbraid') || params.has('wbraid') ? 'google' : params.has('ttclid') ? 'tiktok' : null;
-const source = params.has('utm_source') ? pick(params.get('utm_source'), SOURCES, 'other')
+const source = params.has('utm_source') ? pick((params.get('utm_source') || '').replace(/\.(com|ai)$/i, ''), SOURCES, 'other')
   : adNetwork || (['direct', 'internal', 'other'].includes(referrer) ? (referrer === 'other' ? 'other' : 'direct') : referrer);
 const medium = params.has('utm_medium') ? pick(params.get('utm_medium'), MEDIUMS, 'none')
   : params.has('gclid') ? 'cpc' : adNetwork ? 'paid_social' : source === 'direct' ? 'none' : 'referral';

@@ -2,12 +2,12 @@ const schema = {
   event: ['page_view', 'game_select', 'section_view', 'store_click', 'download_intent', 'qr_open', 'install_dismiss'],
   target: ['home', 'impostor', 'na-mesma-onda', 'duvido', 'na-testa', 'quem-sou-eu', 'resposta-falsa', 'contato', 'party', 'daily', 'jogos', 'diario', 'baixar', 'inicio', 'guias', 'ios', 'android', 'desktop', 'download', 'guide'],
   placement: ['page', 'hero', 'footer', 'site-footer', 'catalog', 'install', 'bar', 'guide'],
-  source: ['instagram', 'tiktok', 'facebook', 'youtube', 'kwai', 'whatsapp', 'google', 'linktree', 'qr', 'newsletter', 'email', 'app', 'direct', 'other'],
+  source: ['instagram', 'tiktok', 'facebook', 'youtube', 'kwai', 'whatsapp', 'google', 'linktree', 'qr', 'newsletter', 'email', 'app', 'chatgpt', 'perplexity', 'bing', 'claude', 'direct', 'other'],
   medium: ['social', 'paid_social', 'cpc', 'organic', 'referral', 'qr', 'bio', 'story', 'email', 'share', 'none'],
   // Campaign and creative names come from our own ad links: short lowercase slugs only.
   campaign: /^[a-z0-9][a-z0-9_-]{0,39}$/,
   content: /^[a-z0-9][a-z0-9_-]{0,39}$/,
-  referrer: ['direct', 'internal', 'instagram', 'tiktok', 'facebook', 'youtube', 'whatsapp', 'linktree', 'google', 'other'],
+  referrer: ['direct', 'internal', 'instagram', 'tiktok', 'facebook', 'youtube', 'whatsapp', 'linktree', 'google', 'chatgpt', 'perplexity', 'bing', 'claude', 'other'],
 };
 const response = (status) => new Response(null, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 export function validateEvent(data) {
