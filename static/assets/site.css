@@ -481,3 +481,8 @@ h1,h2,h3,p{margin:0}
 .lang-hint button{width:28px;height:28px;border:0;border-radius:50%;background:var(--raise);color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
 @keyframes hint-in{from{opacity:0;translate:0 -12px}}
 @media(min-width:900px){.lang-hint{top:96px}}
+/* Legal tables and sub-headings (privacy policy). */
+.legal-body h3{margin:18px 0 8px;color:var(--amber);font-size:16px;font-weight:900}
+.legal-body table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:14px}
+.legal-body th,.legal-body td{min-width:110px;padding:8px 10px;border:1px solid var(--line-2);text-align:left;vertical-align:top}
+.legal-body th{color:var(--amber);background:var(--raise)}
