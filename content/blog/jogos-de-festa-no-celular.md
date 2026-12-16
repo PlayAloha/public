@@ -1,5 +1,5 @@
 ---
-title: "Jogos de festa no celular: um celular, vários celulares ou campeonato"
+title: "Jogos de festa no celular: um só, vários ou campeonato"
 description: "Como usar o celular para animar festa, resenha e encontro com amigos: jogos de passar o celular, salas em que cada um joga no seu e campeonatos de minigames."
 date: 2026-12-15
 order: 2

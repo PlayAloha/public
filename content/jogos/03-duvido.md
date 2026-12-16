@@ -1,6 +1,6 @@
 ---
 title: "Duvido: como jogar o jogo de listas e blefe"
-description: "Uma lista secreta, um tema anunciado e cada um dizendo um item na sua vez. Quem não souber, blefa. Veja as regras do Duvido no Aloha e quando gritar \"Duvido!\"."
+description: "Uma lista secreta, um tema anunciado e cada um dizendo um item na sua vez. Quem não souber, blefa. Veja as regras e quando gritar \"Duvido!\"."
 date: 2026-12-15
 order: 3
 art: "/assets/landing/duvido.webp"

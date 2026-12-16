@@ -155,8 +155,8 @@ export const MINIGAMES = {
 // Home page copy.
 export const HOME = {
   pt: {
-    title: 'Aloha: jogos para jogar em grupo no celular | Impostor, Party e mais',
-    description: 'Jogos para jogar em grupo com os amigos, cara a cara: Impostor, Duvido, Contato, Na Mesma Onda, Na Testa, Quem Sou Eu, Resposta Falsa, a Aloha Party com 12 minigames e o Desafio Diário. Grátis para iPhone e Android.',
+    title: 'Aloha: jogos para jogar em grupo no celular, grátis',
+    description: 'Impostor, Duvido, Contato, Na Testa e a Aloha Party com 12 minigames: jogos para jogar com os amigos, cara a cara. Grátis para iPhone e Android.',
     appDescription: 'Jogos para jogar em grupo, cara a cara',
     hero: ['Tem gente reunida?', 'Tem jogo!'], lead: 'Impostor, Duvido, Contato e muito mais para jogar junto, cara a cara. Num celular só ou cada um no seu.',
     free: 'Grátis', seeGames: 'Ver os jogos', partyArtAlt: 'Três tikis do Aloha comemoram com um troféu de abacaxi dourado',
@@ -185,8 +185,8 @@ export const HOME = {
     currency: 'BRL',
   },
   en: {
-    title: 'Aloha: party games to play together on your phone | Impostor, Party and more',
-    description: 'Party games to play with friends, face to face: Impostor, I Doubt It, Contact, On the Same Page, On the Forehead, Who Am I, Fake Answer, the Aloha Party with 12 minigames and the Daily Challenge. Free on iPhone and Android.',
+    title: 'Aloha: free party games to play together on your phone',
+    description: 'Impostor, I Doubt It, Contact, On the Forehead and the Aloha Party with 12 minigames: party games to play face to face. Free on iPhone and Android.',
     appDescription: 'Party games to play together, face to face',
     hero: ['Got people over?', 'Got games!'], lead: 'Impostor, I Doubt It, Contact and much more to play together, face to face. On one phone or each on their own.',
     free: 'Free', seeGames: 'See the games', partyArtAlt: 'Three Aloha tikis celebrate with a golden pineapple trophy',
@@ -215,8 +215,8 @@ export const HOME = {
     currency: 'USD',
   },
   es: {
-    title: 'Aloha: juegos para jugar en grupo con el celular | Impostor, Party y más',
-    description: 'Juegos para jugar en grupo con amigos, cara a cara: Impostor, Lo Dudo, Contacto, En la Misma Onda, En la Frente, Quién Soy, Respuesta Falsa, la Aloha Party con 12 minijuegos y el Desafío Diario. Gratis en iPhone y Android.',
+    title: 'Aloha: juegos gratis para jugar en grupo con el celular',
+    description: 'Impostor, Lo Dudo, Contacto, En la Frente y la Aloha Party con 12 minijuegos: juegos para jugar cara a cara. Gratis en iPhone y Android.',
     appDescription: 'Juegos para jugar en grupo, cara a cara',
     hero: ['¿Hay gente reunida?', '¡Hay juego!'], lead: 'Impostor, Lo Dudo, Contacto y mucho más para jugar juntos, cara a cara. En un solo celular o cada uno en el suyo.',
     free: 'Gratis', seeGames: 'Ver los juegos', partyArtAlt: 'Tres tikis de Aloha celebran con un trofeo de piña dorada',

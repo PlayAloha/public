@@ -18,7 +18,7 @@ const jsonld = [
 ];
 if (page.faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/\*\*?|\[|\]\([^)]*\)/g, '') } })) });
 ---
-<Guide title={`${page.title} | Aloha`} description={page.description} url={page.url} jsonld={jsonld} image={page.art}>
+<Guide title={`${page.title} | Aloha`.length <= 60 ? `${page.title} | Aloha` : page.title} description={page.description} url={page.url} jsonld={jsonld} image={page.art}>
   <article class="article">
     <header class="article-hero">
       <p class="crumbs"><a href="/">Aloha</a> / <a href={`/${page.section}/`}>{section.label}</a></p>

@@ -1,6 +1,6 @@
 ---
-title: "Resposta Falsa: o jogo de inventar respostas e enganar os amigos"
-description: "Uma pergunta curiosa que ninguém sabe responder. Cada um inventa uma resposta falsa e convincente, e todos tentam achar a verdadeira. Regras e pontos do Resposta Falsa."
+title: "Resposta Falsa: invente respostas e engane os amigos"
+description: "Uma pergunta curiosa que ninguém sabe responder. Cada um inventa uma resposta falsa e convincente, e todos tentam achar a verdadeira. Regras e pontos."
 date: 2026-12-15
 order: 6
 art: "/assets/landing/resposta-falsa.webp"

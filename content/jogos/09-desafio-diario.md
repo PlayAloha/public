@@ -1,6 +1,6 @@
 ---
 title: "Desafio Diário do Aloha: Palavra e Radar"
-description: "Todo dia tem desafio novo no Aloha, o mesmo para todo mundo. Palavra é o jogo de descobrir a palavra de cinco letras; Radar é chegar à palavra secreta pelo significado."
+description: "Todo dia tem desafio novo, igual para todos. Palavra é o jogo de descobrir a palavra de cinco letras; Radar é chegar à palavra secreta pelo significado."
 date: 2026-12-15
 order: 9
 art: "/assets/landing/daily.webp"

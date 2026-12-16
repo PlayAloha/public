@@ -84,3 +84,13 @@ O relatório mostra, para cada dia, origem, meio, campanha, criativo, referênci
 - Nenhum push, deploy ou alteração da conta Cloudflare foi executado durante a implementação.
 
 Referências: [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/), [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), [Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/get-started/), [SQL API](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/).
+
+## Busca e respostas de IA (SEO + AEO) depois do deploy
+
+Segue a skill `seo-aeo-best-practices` (Sanity): título até 60 caracteres e descrição de ~150 por página, canonical, hreflang (páginas e sitemap), JSON-LD (Organization com contato, WebSite, MobileApplication, FAQPage, Article, BreadcrumbList), robôs de busca e de IA liberados no `robots.txt` e `llms.txt` em PT/EN/ES. LCP medido ~2,1 s no celular com rede lenta simulada; CLS 0.
+
+1. **Google Search Console:** adicionar a propriedade de domínio `playaloha.app` (verificação por DNS na Cloudflare) e enviar `https://playaloha.app/sitemap.xml`.
+2. **Bing Webmaster Tools:** importar do Search Console e enviar o mesmo sitemap. A busca do ChatGPT e o Copilot usam o índice do Bing.
+3. Conferir uma página no Rich Results Test (search.google.com/test/rich-results).
+4. Pôr `https://playaloha.app` como site do desenvolvedor na App Store e no Google Play, e na bio do Instagram e do TikTok.
+5. Acompanhar no Search Console as impressões e, no relatório de métricas, visitas com referência `chatgpt`, `perplexity` e `bing`.

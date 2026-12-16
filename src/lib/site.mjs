@@ -7,9 +7,9 @@ export const STORES = {
   android: 'https://play.google.com/store/apps/details?id=com.dezoapps.aloha',
 };
 export const SECTIONS = {
-  jogos: { label: 'Jogos', title: 'Como jogar cada jogo do Aloha', intro: 'Regras, dicas e variações de cada jogo do Aloha, explicadas do jeito que a turma entende em um minuto.' },
-  blog: { label: 'Blog', title: 'Ideias para jogar em grupo', intro: 'Guias para escolher o jogo certo para a turma, a festa, a viagem ou a noite em casa.' },
-  novidades: { label: 'Novidades', title: 'Novidades do Aloha', intro: 'O que mudou em cada versão do app: jogos novos, minigames e ajustes.' },
+  jogos: { label: 'Jogos', title: 'Como jogar cada jogo do Aloha', intro: 'Regras, dicas e variações de cada jogo do Aloha, explicadas do jeito que a turma entende em um minuto: Impostor, Duvido, Contato e mais.' },
+  blog: { label: 'Blog', title: 'Ideias para jogar em grupo', intro: 'Guias para escolher o jogo certo para a turma, a festa, a viagem ou a noite em casa, com um celular só ou cada um no seu.' },
+  novidades: { label: 'Novidades', title: 'Novidades do Aloha', intro: 'O que mudou em cada versão do Aloha: jogos novos, minigames da Aloha Party, desafios diários e ajustes para jogar melhor em grupo.' },
 };
 export const ORG = { '@type': 'Organization', name: 'Aloha', url: SITE, logo: `${SITE}/assets/landing/logo.webp`, sameAs: ['https://www.instagram.com/play.aloha/', 'https://www.tiktok.com/@play.aloha', 'https://www.youtube.com/@JogueAloha'] };
 export const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], index) => ({ '@type': 'ListItem', position: index + 1, name, item: `${SITE}${url}` })) });

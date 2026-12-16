@@ -1,6 +1,6 @@
 ---
 title: "Jogos para jogar em grupo: ideias para cada tipo de turma"
-description: "Jogos para jogar em grupo com amigos ou família, presencialmente: quais funcionam com muita ou pouca gente, com um celular só ou cada um no seu, e como escolher o da noite."
+description: "Jogos para jogar em grupo com amigos ou família, cara a cara: quais funcionam com muita ou pouca gente, com um celular só ou cada um no seu e como escolher."
 date: 2026-12-15
 order: 1
 art: "/assets/landing/mode-one-phone.webp"

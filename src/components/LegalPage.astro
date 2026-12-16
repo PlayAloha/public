@@ -11,8 +11,30 @@ const url = LEGAL[page][lang];
 const slug = url.split('/').filter(Boolean).pop();
 const raw = files[lang === 'pt' ? `../legal/${slug}.html` : `../legal/${lang}/${slug}.html`];
 const pick = (re) => raw.match(re)?.[1]?.trim() ?? '';
-const title = pick(/<title>([^<]*)<\/title>/);
-const description = pick(/<meta name="description" content="([^"]*)"/);
+// Search titles and snippets (title ≤ 60, description ~150): the files' own <title> are too short to rank.
+const SEO = {
+  support: {
+    pt: ['Suporte do Aloha: salas, compras e privacidade', 'Ajuda com salas que não conectam, compras, assinatura, restauração do Premium, denúncia de conteúdo e privacidade no app Aloha. Fale com a gente por e-mail.'],
+    en: ['Aloha Support: rooms, purchases and privacy', 'Help with rooms that will not connect, purchases, subscriptions, restoring Premium, reporting content and privacy in the Aloha app. Reach us by email.'],
+    es: ['Soporte de Aloha: salas, compras y privacidad', 'Ayuda con salas que no conectan, compras, suscripciones, restaurar Premium, denunciar contenido y privacidad en la app Aloha. Escríbenos por correo.'],
+  },
+  privacy: {
+    pt: ['Política de Privacidade do Aloha', 'Quais dados o Aloha trata, por quê e por quanto tempo: sem conta nem login, salas temporárias, métricas só com consentimento, anúncios e compras.'],
+    en: ['Aloha Privacy Policy', 'What data Aloha processes, why and for how long: no account or login, temporary rooms, metrics only with consent, ads and purchases explained.'],
+    es: ['Política de Privacidad de Aloha', 'Qué datos trata Aloha, por qué y durante cuánto tiempo: sin cuenta ni inicio de sesión, salas temporales, métricas solo con consentimiento, anuncios y compras.'],
+  },
+  terms: {
+    pt: ['Termos de Uso do Aloha', 'Regras para usar o Aloha: idade mínima, salas e respostas digitadas, planos pagos e assinatura, anúncios, conduta, propriedade intelectual e contato.'],
+    en: ['Aloha Terms of Use', 'Rules for using Aloha: minimum age, rooms and typed answers, paid plans and subscriptions, ads, conduct, intellectual property and how to contact us.'],
+    es: ['Términos de Uso de Aloha', 'Reglas para usar Aloha: edad mínima, salas y respuestas escritas, planes de pago y suscripciones, anuncios, conducta, propiedad intelectual y contacto.'],
+  },
+  deletion: {
+    pt: ['Exclusão de dados do Aloha: como pedir', 'Como apagar os dados locais do Aloha ou pedir a exclusão de dados ligados a uma compra, instalação ou atendimento. Sem conta: basta um e-mail.'],
+    en: ['Aloha data deletion: how to request it', 'How to clear Aloha local data or request deletion of data linked to a purchase, an installation or a support request. No account needed: just send an email.'],
+    es: ['Eliminación de datos de Aloha: cómo pedirla', 'Cómo borrar los datos locales de Aloha o solicitar la eliminación de datos ligados a una compra, instalación o atención. Sin cuenta: basta un correo.'],
+  },
+};
+const [title, description] = SEO[page][lang];
 const h1 = pick(/<h1>([^<]*)<\/h1>/);
 const lead = pick(/<p class="lead">([^<]*)<\/p>/);
 const updated = pick(/<p class="updated">([^<]*)<\/p>/);
