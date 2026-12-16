@@ -31,7 +31,7 @@
       <li>O Aloha <strong>não tem conta nem login</strong>. Não pedimos nome real, e-mail, telefone ou documento.</li>
       <li>Para as salas e as compras funcionarem, o servidor cria um <strong>identificador anônimo</strong> para a sua instalação.</li>
       <li>O que você digita numa sala (apelido e respostas) fica <strong>só enquanto a sala existe</strong>.</li>
-      <li>Só medimos o uso se você ativar <strong>Compartilhar dados de uso</strong> na abertura atual do app; eventos mínimos vão para o servidor do Aloha na Cloudflare para análise agregada. Usamos <strong>Firebase Crashlytics</strong> (falhas), <strong>Google AdMob</strong> (anúncios na versão gratuita) e <strong>RevenueCat</strong> (compras).</li>
+      <li>Só medimos o uso se você ativar <strong>Compartilhar dados de uso</strong> na abertura atual do app; eventos mínimos vão para o servidor do Aloha na Cloudflare para análise agregada. Usamos <strong>Firebase Crashlytics</strong> (falhas), <strong>Google AdMob</strong> e <strong>Unity</strong> (anúncios na versão gratuita) e <strong>RevenueCat</strong> (compras).</li>
       <li>O app <strong>não acessa</strong> câmera, microfone, contatos, fotos nem localização.</li>
       <li><strong>Não vendemos</strong> dados pessoais.</li>
       </ul>
@@ -133,6 +133,7 @@
       <li>IP, país aproximado, modelo e sistema do aparelho, idioma;</li>
       <li>interações com os anúncios.</li>
       </ul>
+      <p>Quando o Google não tem anúncio para mostrar, o anúncio pode vir da <strong>Unity</strong> (LevelPlay, com as redes ironSource Ads e Unity Ads), que trata os mesmos tipos de dado para o mesmo fim. A Unity não é usada na Europa, no Reino Unido nem na Suíça, e com menos de 18 anos (ou sem resposta) ela também só recebe pedidos sem personalização.</p>
       <p>Como você controla:</p>
       <ul>
       <li><strong>Idade:</strong> na primeira abertura, o Aloha pergunta se você tem menos de 18 anos ou 18 ou mais. Com menos de 18 (ou sem resposta), os anúncios são <strong>sempre não personalizados</strong>, com o tratamento para adolescentes do Google, e o app não faz o pedido de rastreamento. A resposta fica só no aparelho.</li>
@@ -140,7 +141,7 @@
       <li><strong>Android:</strong> você pode apagar ou zerar o ID de publicidade e desligar a personalização nas configurações do Google do aparelho.</li>
       <li><strong>Europa, Reino Unido e Suíça:</strong> um formulário de consentimento do Google aparece antes de qualquer anúncio. Você pode mudar sua escolha depois em <strong>Ajustes → Escolhas de anúncios</strong>.</li>
       </ul>
-      <p>Os anúncios do Aloha são limitados a conteúdo próprio para adolescentes (classificação “T” do Google). Assinantes e convidados de uma Party Premium não veem anúncios.</p>
+      <p>Os anúncios do Google no Aloha são limitados a conteúdo próprio para adolescentes (classificação “T” do Google). Assinantes e convidados de uma Party Premium não veem anúncios.</p>
       <p>Saiba mais: <a href="https://policies.google.com/technologies/ads">https://policies.google.com/technologies/ads</a> e <a href="https://support.google.com/admob/answer/6128543">https://support.google.com/admob/answer/6128543</a>.</p>
       <h3>3.8 Compartilhamento por você</h3>
       <p>Ao convidar alguém para uma sala ou compartilhar um resultado do Desafio diário, o app abre o menu de compartilhamento do sistema com um texto (o código da sala ou a grade do resultado). Só é enviado o que você escolher, para quem você escolher.</p>
@@ -219,6 +220,11 @@
       <td>Google (AdMob)</td>
       <td>Anúncios</td>
       <td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
+      </tr>
+      <tr>
+      <td>Unity (LevelPlay, ironSource Ads e Unity Ads)</td>
+      <td>Anúncios quando o Google não tem</td>
+      <td><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></td>
       </tr>
       <tr>
       <td>RevenueCat</td>

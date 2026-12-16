@@ -31,7 +31,7 @@
       <li>Aloha <strong>no tiene cuenta ni inicio de sesión</strong>. No pedimos nombre real, correo, teléfono ni documento.</li>
       <li>Para que las salas y las compras funcionen, el servidor crea un <strong>identificador anónimo</strong> para tu instalación.</li>
       <li>Lo que escribes en una sala (apodo y respuestas) se guarda <strong>solo mientras la sala existe</strong>.</li>
-      <li>Medimos el uso solo si activas <strong>Compartir datos de uso</strong> en la apertura actual de la app; los eventos mínimos van al servidor de Aloha en Cloudflare para su análisis agregado. Usamos <strong>Firebase Crashlytics</strong> (fallos), <strong>Google AdMob</strong> (anuncios en la versión gratuita) y <strong>RevenueCat</strong> (compras).</li>
+      <li>Medimos el uso solo si activas <strong>Compartir datos de uso</strong> en la apertura actual de la app; los eventos mínimos van al servidor de Aloha en Cloudflare para su análisis agregado. Usamos <strong>Firebase Crashlytics</strong> (fallos), <strong>Google AdMob</strong> y <strong>Unity</strong> (anuncios en la versión gratuita) y <strong>RevenueCat</strong> (compras).</li>
       <li>La app <strong>no accede</strong> a la cámara, el micrófono, los contactos, las fotos ni la ubicación.</li>
       <li><strong>No vendemos</strong> datos personales.</li>
       </ul>
@@ -133,6 +133,7 @@
       <li>IP, país aproximado, modelo y sistema del aparato, idioma;</li>
       <li>interacciones con los anuncios.</li>
       </ul>
+      <p>Cuando Google no tiene ningún anuncio para mostrar, el anuncio puede venir de <strong>Unity</strong> (LevelPlay, con las redes ironSource Ads y Unity Ads), que trata los mismos tipos de datos con el mismo fin. Unity no se usa en Europa, el Reino Unido ni Suiza, y con menos de 18 años (o sin respuesta) también recibe solo solicitudes sin personalización.</p>
       <p>Cómo lo controlas:</p>
       <ul>
       <li><strong>Edad:</strong> en la primera apertura, Aloha pregunta si tienes menos de 18 años o 18 o más. Con menos de 18 (o sin respuesta), los anuncios son <strong>siempre no personalizados</strong>, con el tratamiento para adolescentes de Google, y la app no muestra la solicitud de rastreo. La respuesta queda solo en el aparato.</li>
@@ -140,7 +141,7 @@
       <li><strong>Android:</strong> puedes borrar o restablecer el ID de publicidad y desactivar la personalización en los ajustes de Google del aparato.</li>
       <li><strong>Europa, Reino Unido y Suiza:</strong> un formulario de consentimiento de Google aparece antes de cualquier anuncio. Puedes cambiar tu elección después en <strong>Ajustes → Opciones de anuncios</strong>.</li>
       </ul>
-      <p>Los anuncios de Aloha se limitan a contenido apto para adolescentes (clasificación “T” de Google). Los suscriptores y los invitados de una Party Premium no ven anuncios.</p>
+      <p>Los anuncios de Google en Aloha se limitan a contenido apto para adolescentes (clasificación “T” de Google). Los suscriptores y los invitados de una Party Premium no ven anuncios.</p>
       <p>Más información: <a href="https://policies.google.com/technologies/ads">https://policies.google.com/technologies/ads</a> y <a href="https://support.google.com/admob/answer/6128543">https://support.google.com/admob/answer/6128543</a>.</p>
       <h3>3.8 Compartir por tu cuenta</h3>
       <p>Al invitar a alguien a una sala o compartir un resultado del Desafío diario, la app abre el menú de compartir del sistema con un texto (el código de la sala o la cuadrícula del resultado). Solo se envía lo que elijas, a quien elijas.</p>
@@ -219,6 +220,11 @@
       <td>Google (AdMob)</td>
       <td>Anuncios</td>
       <td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
+      </tr>
+      <tr>
+      <td>Unity (LevelPlay, ironSource Ads y Unity Ads)</td>
+      <td>Anuncios cuando Google no tiene</td>
+      <td><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></td>
       </tr>
       <tr>
       <td>RevenueCat</td>
