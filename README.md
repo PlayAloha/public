@@ -23,9 +23,11 @@ Veja [o guia de Cloudflare, domínio e métricas](docs/DEPLOY.md) e [a direção
 ## Páginas oficiais
 
 - [Início](https://playaloha.app/)
-- [Política de Privacidade](https://playaloha.app/privacy-policy/)
-- [Exclusão de dados](https://playaloha.app/data-deletion/)
-- [Termos de Uso](https://playaloha.app/terms-of-use/)
-- [Suporte](https://playaloha.app/support/)
+- [Política de Privacidade](https://playaloha.app/privacidade/)
+- [Exclusão de dados](https://playaloha.app/exclusao-de-dados/)
+- [Termos de Uso](https://playaloha.app/termos/)
+- [Suporte](https://playaloha.app/suporte/)
 
 O Aloha é uma plataforma de jogos sociais e party games para jogar sozinho ou presencialmente com amigos.
+
+As páginas legais em HTML acompanham `docs/legal/` do repositório `PlayAloha/aloha-app`; em caso de divergência entre idiomas, prevalece o texto em português.

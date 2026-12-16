@@ -486,3 +486,5 @@ h1,h2,h3,p{margin:0}
 .legal-body table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:14px}
 .legal-body th,.legal-body td{min-width:110px;padding:8px 10px;border:1px solid var(--line-2);text-align:left;vertical-align:top}
 .legal-body th{color:var(--amber);background:var(--raise)}
+.legal-body .legal,.legal-body .legal section{min-width:0;max-width:100%}.legal-body table{max-width:100%}
+.legal-body a{overflow-wrap:anywhere}
