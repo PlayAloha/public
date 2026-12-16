@@ -36,7 +36,7 @@ export const UI = {
     nav: [['/jogos/', 'Como jogar'], ['/blog/', 'Blog'], ['/novidades/', 'Novidades']],
     dock: { label: 'Atalhos', games: 'Jogos', party: 'Party', daily: 'Diário', guides: 'Guias', cta: 'Baixar' },
     footer: {
-      tagline: 'Jogos para jogar junto, cara a cara.', social: 'Aloha nas redes', gamesNav: 'Jogos e guias', gamesTitle: 'Jogos',
+      tagline: 'Jogos para jogar junto, cara a cara.', madeBy: 'Feito por', social: 'Aloha nas redes', gamesNav: 'Jogos e guias', gamesTitle: 'Jogos',
       games: [['/jogos/', 'Como jogar'], ['/blog/', 'Blog'], ['/novidades/', 'Novidades']],
       helpNav: 'Ajuda e documentos', helpTitle: 'Ajuda', help: ['Suporte', 'Privacidade', 'Termos', 'Exclusão de dados'],
       prefs: 'Preferências de métricas', stores: 'Baixe grátis',
@@ -53,7 +53,7 @@ export const UI = {
     nav: [['/en/#jogos', 'Games'], ['/en/#party', 'Party'], ['/en/support/', 'Help']],
     dock: { label: 'Shortcuts', games: 'Games', party: 'Party', daily: 'Daily', guides: null, cta: 'Download' },
     footer: {
-      tagline: 'Games to play together, face to face.', social: 'Aloha on social media', gamesNav: 'Games', gamesTitle: 'Games',
+      tagline: 'Games to play together, face to face.', madeBy: 'Made by', social: 'Aloha on social media', gamesNav: 'Games', gamesTitle: 'Games',
       games: [['/en/#jogos', 'All games'], ['/en/#party', 'Aloha Party'], ['/en/#diario', 'Daily challenge']],
       helpNav: 'Help and documents', helpTitle: 'Help', help: ['Support', 'Privacy', 'Terms', 'Data deletion'],
       prefs: 'Analytics preferences', stores: 'Download free',
@@ -70,7 +70,7 @@ export const UI = {
     nav: [['/es/#jogos', 'Juegos'], ['/es/#party', 'Party'], ['/es/soporte/', 'Ayuda']],
     dock: { label: 'Atajos', games: 'Juegos', party: 'Party', daily: 'Diario', guides: null, cta: 'Descargar' },
     footer: {
-      tagline: 'Juegos para jugar juntos, cara a cara.', social: 'Aloha en redes', gamesNav: 'Juegos', gamesTitle: 'Juegos',
+      tagline: 'Juegos para jugar juntos, cara a cara.', madeBy: 'Hecho por', social: 'Aloha en redes', gamesNav: 'Juegos', gamesTitle: 'Juegos',
       games: [['/es/#jogos', 'Todos los juegos'], ['/es/#party', 'Aloha Party'], ['/es/#diario', 'Desafío diario']],
       helpNav: 'Ayuda y documentos', helpTitle: 'Ayuda', help: ['Soporte', 'Privacidad', 'Términos', 'Eliminación de datos'],
       prefs: 'Preferencias de métricas', stores: 'Descarga gratis',

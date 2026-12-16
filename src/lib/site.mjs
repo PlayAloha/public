@@ -11,7 +11,9 @@ export const SECTIONS = {
   blog: { label: 'Blog', title: 'Ideias para jogar em grupo', intro: 'Guias para escolher o jogo certo para a turma, a festa, a viagem ou a noite em casa, com um celular só ou cada um no seu.' },
   novidades: { label: 'Novidades', title: 'Novidades do Aloha', intro: 'O que mudou em cada versão do Aloha: jogos novos, minigames da Aloha Party, desafios diários e ajustes para jogar melhor em grupo.' },
 };
-export const ORG = { '@type': 'Organization', name: 'Aloha', url: SITE, logo: `${SITE}/assets/landing/logo.webp`, sameAs: ['https://www.instagram.com/play.aloha/', 'https://www.tiktok.com/@play.aloha', 'https://www.youtube.com/@JogueAloha'] };
+export const FOUNDER = { name: 'Vinícius Dezotti', linkedin: 'https://www.linkedin.com/in/vin%C3%ADcius-dezotti-4902651b9/' };
+export const PERSON = { '@type': 'Person', name: FOUNDER.name, url: FOUNDER.linkedin, sameAs: [FOUNDER.linkedin], jobTitle: 'Founder' };
+export const ORG = { '@type': 'Organization', name: 'Aloha', url: SITE, logo: `${SITE}/assets/landing/logo.webp`, founder: PERSON, sameAs: ['https://www.instagram.com/play.aloha/', 'https://www.tiktok.com/@play.aloha', 'https://www.youtube.com/@JogueAloha'] };
 export const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], index) => ({ '@type': 'ListItem', position: index + 1, name, item: `${SITE}${url}` })) });
 export const isoDate = (date) => date.toISOString().slice(0, 10);
 export const dateBR = (date) => date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import StoreRow from './StoreRow.astro';
 import GuideCard from './GuideCard.astro';
 import { GAMES, RATING } from '../lib/games.mjs';
-import { allPages, SITE } from '../lib/site.mjs';
+import { allPages, SITE, PERSON } from '../lib/site.mjs';
 import { HOME, GAME_TEXT, MINIGAMES as MG, LEGAL, STORE_LINKS, LANG_META, home } from '../i18n/ui.mjs';
 
 const { lang = 'pt' } = Astro.props;
@@ -24,7 +24,7 @@ const alternates = { pt: '/', en: '/en/', es: '/es/' };
 const jsonld = [{
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Aloha', url: `${SITE}/`, logo: `${SITE}/assets/landing/logo.webp`, sameAs: ['https://www.instagram.com/play.aloha/', 'https://www.tiktok.com/@play.aloha', 'https://www.youtube.com/@JogueAloha'], contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'dezoapps@gmail.com', url: `${SITE}${LEGAL.support[lang]}`, availableLanguage: ['Portuguese', 'English', 'Spanish'] } },
+    { '@type': 'Organization', '@id': `${SITE}/#org`, founder: PERSON, name: 'Aloha', url: `${SITE}/`, logo: `${SITE}/assets/landing/logo.webp`, sameAs: ['https://www.instagram.com/play.aloha/', 'https://www.tiktok.com/@play.aloha', 'https://www.youtube.com/@JogueAloha'], contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'dezoapps@gmail.com', url: `${SITE}${LEGAL.support[lang]}`, availableLanguage: ['Portuguese', 'English', 'Spanish'] } },
     { '@type': 'WebSite', '@id': `${SITE}${base}#site`, name: 'Aloha', url: `${SITE}${base}`, inLanguage: LANG_META[lang].html, publisher: { '@id': `${SITE}/#org` } },
     { '@type': 'MobileApplication', name: 'Aloha', applicationCategory: 'GameApplication', applicationSubCategory: 'Party game', operatingSystem: 'iOS, Android', inLanguage: LANG_META[lang].html, description: `${t.appDescription}: ${games.map((game) => game.name).join(', ')}, Aloha Party.`, url: `${SITE}${base}`, installUrl: [STORE_LINKS[lang].ios, STORE_LINKS[lang].android], offers: { '@type': 'Offer', price: '0', priceCurrency: t.currency }, publisher: { '@id': `${SITE}/#org` } },
     { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },

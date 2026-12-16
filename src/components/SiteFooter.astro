@@ -1,6 +1,7 @@
 ---
 import StoreRow from './StoreRow.astro';
 import { UI, LEGAL } from '../i18n/ui.mjs';
+import { FOUNDER } from '../lib/site.mjs';
 const { lang = 'pt' } = Astro.props;
 const f = UI[lang].footer;
 const n = UI[lang].notice;
@@ -32,7 +33,7 @@ const SOCIAL = [
     </nav>
     <div class="footer-stores"><b>{f.stores}</b><StoreRow lang={lang} placement="site-footer" /></div>
   </div>
-  <p class="wrap footer-copy">© 2026 Aloha</p>
+  <p class="wrap footer-copy"><span>© 2026 Aloha</span><span>{UI[lang].footer.madeBy} <a href={FOUNDER.linkedin} rel="author noopener" target="_blank">{FOUNDER.name}</a></span></p>
 </footer>
 <aside class="privacy-notice" id="privacy-notice" aria-labelledby="privacy-title" data-dnt-title={n.dntTitle} data-dnt-text={n.dntText} data-ok={n.ok} hidden>
   <h2 id="privacy-title">{n.title}</h2>
