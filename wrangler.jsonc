@@ -25,7 +25,7 @@
     "production": {
       "workers_dev": false,
       "preview_urls": false,
-      "routes": [{ "pattern": "playaloha.app", "custom_domain": true }],
+      "routes": [{ "pattern": "playaloha.app", "custom_domain": true, "zone_name": "playaloha.app" }],
       "analytics_engine_datasets": [
         { "binding": "ANALYTICS", "dataset": "aloha_site" }
       ]

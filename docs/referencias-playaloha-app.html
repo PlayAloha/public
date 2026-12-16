@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde trocar para playaloha.app</title>
+<style>
+  :root{--bg:#0e0908;--panel:#1a120e;--raise:#241812;--line:#3a2a20;--text:#fff3e0;--muted:#cdb89c;--amber:#ffb12e;--green:#5fd38a;--red:#ff6b5b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:920px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:30px;margin:0 0 6px}
+  h1 span{color:var(--amber)}
+  .lead{color:var(--muted);margin:0 0 28px}
+  h2{font-size:19px;margin:36px 0 12px;color:var(--amber)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0;display:grid;gap:6px}
+  .card b{font-size:16px}
+  .where{color:var(--muted);font-size:14px}
+  code{background:var(--raise);border-radius:6px;padding:1px 6px;font-size:13.5px;word-break:break-all}
+  .from{color:var(--red)} .to{color:var(--green)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:middle}
+  .now{background:#ff6b5b26;color:var(--red)} .soon{background:#ffb12e26;color:var(--amber)} .done{background:#5fd38a26;color:var(--green)}
+  ol{padding-left:22px;margin:6px 0} li{margin:4px 0}
+  .warn{border-color:#ff6b5b66;background:#2a1410}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--raise);color:var(--amber)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Onde trocar para <span>playaloha.app</span></h1>
+  <p class="lead">Levantamento de 16/12/2026. O site novo está no repositório privado <code>PlayAloha/site</code>. O antigo, <code>playaloha.github.io/public</code>, ainda é o endereço usado pelo app e pelas lojas.</p>
+
+  <div class="card warn">
+    <b>Antes de deixar o repositório antigo privado</b>
+    <span>No plano gratuito do GitHub, repositório privado não publica Pages. Se ele ficar privado agora, os links de Termos e Privacidade do paywall do app 2.1.0 (que já está nas lojas) e as URLs cadastradas nas lojas param de abrir. A Apple exige esses links funcionando na tela de assinatura. Ordem segura: trocar nas lojas → publicar versão do app com os links novos → esperar a maioria atualizar → só então deixar <code>PlayAloha/public</code> privado.</span>
+  </div>
+
+  <h2>Novos endereços</h2>
+  <table>
+    <tr><th>Página</th><th>Antigo</th><th>Novo (PT · EN · ES)</th></tr>
+    <tr><td>Privacidade</td><td><code class="from">playaloha.github.io/public/privacy-policy/</code></td><td><code class="to">playaloha.app/privacidade/</code> · <code class="to">/en/privacy/</code> · <code class="to">/es/privacidad/</code></td></tr>
+    <tr><td>Termos</td><td><code class="from">playaloha.github.io/public/terms-of-use/</code></td><td><code class="to">playaloha.app/termos/</code> · <code class="to">/en/terms/</code> · <code class="to">/es/terminos/</code></td></tr>
+    <tr><td>Exclusão de dados</td><td><code class="from">playaloha.github.io/public/data-deletion/</code></td><td><code class="to">playaloha.app/exclusao-de-dados/</code> · <code class="to">/en/data-deletion/</code> · <code class="to">/es/eliminacion-de-datos/</code></td></tr>
+    <tr><td>Suporte</td><td><code class="from">playaloha.github.io/public/support/</code></td><td><code class="to">playaloha.app/suporte/</code> · <code class="to">/en/support/</code> · <code class="to">/es/soporte/</code></td></tr>
+    <tr><td>Site</td><td><code class="from">playaloha.github.io/public/</code></td><td><code class="to">playaloha.app</code></td></tr>
+  </table>
+  <p class="where">Os caminhos antigos (<code>/privacy-policy/</code>, <code>/public/terms-of-use/</code>, <code>/privacy-policy/en/</code>…) também redirecionam com 301 dentro de playaloha.app.</p>
+
+  <h2>1. App (código, próxima versão)</h2>
+  <div class="card">
+    <b><span class="tag now">Necessário</span>Link de Termos no paywall</b>
+    <span class="where"><code>app/lib/ui/features/premium/views/paywall_screen.dart:1143</code></span>
+    <span><code class="from">https://playaloha.github.io/public/terms-of-use/</code> → <code class="to">https://playaloha.app/termos/</code> (ou <code>/en/terms/</code>, <code>/es/terminos/</code> conforme o idioma do app; a tela já lê o idioma na linha 198).</span>
+  </div>
+  <div class="card">
+    <b><span class="tag now">Necessário</span>Link de Privacidade no paywall</b>
+    <span class="where"><code>app/lib/ui/features/premium/views/paywall_screen.dart:1152</code></span>
+    <span><code class="from">https://playaloha.github.io/public/privacy-policy/</code> → <code class="to">https://playaloha.app/privacidade/</code> (<code>/en/privacy/</code>, <code>/es/privacidad/</code>).</span>
+  </div>
+  <div class="card">
+    <b><span class="tag soon">Opcional</span>E-mail de suporte</b>
+    <span class="where"><code>paywall_screen.dart:1162</code></span>
+    <span><code>dezoapps@gmail.com</code> continua valendo. Só trocar se criar <code>suporte@playaloha.app</code> (Email Routing da Cloudflare).</span>
+  </div>
+  <p class="where">Esse arquivo já tem mudanças não commitadas na aloha-app; por isso não mexi nele.</p>
+
+  <h2>2. App Store Connect</h2>
+  <div class="card">
+    <b><span class="tag now">Necessário</span>Informações do app → em cada idioma (pt-BR, en, es)</b>
+    <ol>
+      <li><b>URL da Política de Privacidade</b> → <code class="to">https://playaloha.app/privacidade/</code> (en: <code>/en/privacy/</code>, es: <code>/es/privacidad/</code>)</li>
+      <li><b>URL de suporte</b> → <code class="to">https://playaloha.app/suporte/</code> (<code>/en/support/</code>, <code>/es/soporte/</code>)</li>
+      <li><b>URL de marketing</b> → <code class="to">https://playaloha.app/</code> (<code>/en/</code>, <code>/es/</code>)</li>
+    </ol>
+    <span class="where">Esses campos podem ser trocados sem nova versão do app (Privacidade fica em "Informações do app"; Suporte e Marketing, na página da versão: entram junto com a próxima versão enviada).</span>
+  </div>
+  <div class="card">
+    <b><span class="tag soon">Se usar</span>Termos (EULA) e descrição</b>
+    <span>Se a descrição da loja cita o link dos Termos de Uso, trocar para <code class="to">https://playaloha.app/termos/</code>.</span>
+  </div>
+
+  <h2>3. Google Play Console</h2>
+  <div class="card">
+    <b><span class="tag now">Necessário</span>Conteúdo do app → Política de privacidade</b>
+    <span>→ <code class="to">https://playaloha.app/privacidade/</code></span>
+  </div>
+  <div class="card">
+    <b><span class="tag now">Necessário</span>Segurança dos dados → link para pedir exclusão de dados</b>
+    <span>→ <code class="to">https://playaloha.app/exclusao-de-dados/</code></span>
+  </div>
+  <div class="card">
+    <b><span class="tag now">Necessário</span>Configurações da loja → Detalhes de contato → Site</b>
+    <span>→ <code class="to">https://playaloha.app</code>. É por esse campo que as redes de anúncio procuram o <code>app-ads.txt</code>.</span>
+  </div>
+
+  <h2>4. Anúncios (app-ads.txt)</h2>
+  <div class="card">
+    <b><span class="tag done">Feito</span>app-ads.txt no domínio novo</b>
+    <span><code class="to">https://playaloha.app/app-ads.txt</code> com a mesma linha do AdMob que está em <code>playaloha.github.io/app-ads.txt</code>.</span>
+  </div>
+  <div class="card">
+    <b><span class="tag now">Necessário</span>Site do desenvolvedor nas duas lojas = playaloha.app</b>
+    <span>Depois de trocar (itens 2 e 3), o AdMob reverifica em até 24 h (AdMob → Apps → app-ads.txt). Manter o repositório <code>PlayAloha/playaloha.github.io</code> público até aparecer "Verificado" com o domínio novo.</span>
+  </div>
+  <div class="card">
+    <b><span class="tag soon">Pendente</span>Linhas da Unity (LevelPlay)</b>
+    <span>Quando a Unity entrar como rede, acrescentar as linhas dela em <code>static/app-ads.txt</code> do repositório <code>PlayAloha/site</code>.</span>
+  </div>
+
+  <h2>5. Redes e busca</h2>
+  <div class="card">
+    <b><span class="tag soon">Recomendado</span>Bio com o link do site</b>
+    <span>Instagram <code>@play.aloha</code>, TikTok <code>@play.aloha</code> e YouTube <code>@JogueAloha</code> → <code class="to">https://playaloha.app</code> (pode levar campanha: <code>?utm_source=instagram&amp;utm_medium=bio</code>).</span>
+  </div>
+  <div class="card">
+    <b><span class="tag soon">Recomendado</span>Google Search Console e Bing Webmaster Tools</b>
+    <span>Propriedade de domínio <code>playaloha.app</code> (DNS na Cloudflare) e sitemap <code class="to">https://playaloha.app/sitemap.xml</code>.</span>
+  </div>
+
+  <h2>6. Repositórios antigos</h2>
+  <div class="card">
+    <b><span class="tag soon">Por último</span><code>PlayAloha/public</code> → privado</b>
+    <span>Só depois dos itens 1 a 3 no ar e da maioria dos jogadores na versão nova do app.</span>
+  </div>
+  <div class="card">
+    <b><span class="tag soon">Por último</span><code>PlayAloha/playaloha.github.io</code></b>
+    <span>Mantém o <code>app-ads.txt</code> antigo. Só deixar privado depois que o AdMob verificar o domínio novo.</span>
+  </div>
+</main>
+</body>
+</html>
